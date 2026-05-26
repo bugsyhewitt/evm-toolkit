@@ -1,0 +1,25 @@
+evm-toolkit
+===========
+
+evm-toolkit consolidates EVM/Solidity handling primitives that previously
+lived, duplicated, inside two necromancer-suite tools:
+
+  * oracle  (Z3 symbolic execution for EVM bytecode)
+  * omen    (MAIAN-class trace vulnerability scanner)
+
+It is a zero-runtime-dependency library so that it installs cleanly on the
+exact Python versions both consumers target — in particular oracle's pinned
+Python 3.13. Nothing here imports web3, eth-keys, or coincurve.
+
+Keccak-256
+----------
+
+evm_toolkit/_keccak.py is an original, from-scratch implementation of the
+Keccak-256 permutation (Ethereum's hash, FIPS-202 with the 0x01 domain
+suffix — distinct from the standard library's NIST SHA3-256). It exists so
+EIP-55 address checksumming requires no third-party dependency.
+
+License
+-------
+
+Released under the MIT License (see LICENSE), Copyright (c) 2026 Bugsy Hewitt.

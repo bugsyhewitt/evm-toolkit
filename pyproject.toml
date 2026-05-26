@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evm-toolkit"
+version = "0.1.0"
+description = "Shared EVM/Solidity handling primitives for the necromancer suite"
+readme = "README.md"
+# Must install on Python 3.13 (oracle is pinned to >=3.13,<3.14). The lower
+# floor here keeps the library reusable by any 3.13+ consumer while never
+# constraining oracle's exact pin. Zero runtime dependencies — no web3,
+# no eth-keys, no coincurve — so this installs cleanly anywhere oracle does.
+requires-python = ">=3.13"
+license = { file = "LICENSE" }
+authors = [{ name = "bugsyhewitt" }]
+keywords = ["evm", "ethereum", "solidity", "bytecode", "rpc", "security"]
+classifiers = [
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Intended Audience :: Developers",
+]
+# Intentionally NO runtime dependencies. The RPC client is stdlib-only
+# (urllib + json) precisely so this package never pulls the eth-* stack that
+# would break oracle's Python 3.13 install.
+dependencies = []
+
+[project.optional-dependencies]
+# py-solc-x is opt-in: source compilation works without it when a `solc`
+# binary is on PATH or a precompiled sidecar exists.
+solcx = ["py-solc-x>=2.0,<3"]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/bugsyhewitt/evm-toolkit"
+
+[tool.setuptools.packages.find]
+include = ["evm_toolkit*"]
+
+[tool.setuptools.package-data]
+evm_toolkit = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
